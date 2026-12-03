@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ede3e3">
+<title>https//:Motheramusic.COM</title>
+<style>
+:root{--green:#1ed760;--bg:#413535;--panel:#121212;--card:#181818;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr;grid-template-rows:1fr auto;gap:8px;padding:8px}
+.sidebar,.main{background:var(--panel);border-radius:12px}.sidebar{padding:24px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{font-size:24px;font-weight:850;letter-spacing:-1px}.brand b{color:var(--green)}
+.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:12px 8px;background:none;color:#bbb;text-align:left;font-weight:650}.nav button.active,.nav button:hover{color:#fff}
+.library-head{display:flex;justify-content:space-between;align-items:center;color:#ddd;font-weight:700}.library-head button{background:#292929;color:white;border-radius:50%;width:32px;height:32px;font-size:21px}
+.hint{color:var(--muted);font-size:12px;margin-top:auto}
+.main{padding:26px;overflow:auto;min-height:70vh;background:linear-gradient(180deg,#203a2b 0,#171717 260px,#121212 500px)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.round{background:#080808;color:white;border-radius:50%;width:34px;height:34px;font-size:18px}
+.hero{padding:36px 0 24px}.eyebrow{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px}.hero h1{font-size:clamp(34px,6vw,64px);margin:8px 0;font-weight:900;letter-spacing:-2px}.hero p{color:#ddd;margin:0}
+.actions{display:flex;gap:12px;align-items:center;margin:20px 0 28px}.playall{background:var(--green);color:#071b0d;border-radius:30px;padding:13px 26px;font-weight:800}.subbtn{background:#303030;color:#fff;border-radius:30px;padding:12px 20px}
+.section-title{font-size:23px;font-weight:800;margin:20px 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.card{background:#202020;border-radius:9px;padding:14px;min-width:0;transition:.18s}.card:hover{background:#2b2b2b}.cover{aspect-ratio:1;border-radius:7px;background:linear-gradient(135deg,#193c2b,#111);display:grid;place-items:center;font-size:52px;margin-bottom:12px}.card strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{color:var(--muted);display:block;margin-top:5px}
+.searchbar{width:min(360px,70vw);background:#fff;color:#111;border:0;border-radius:30px;padding:11px 16px;outline:0}
+.empty{padding:34px 20px;background:#202020;border-radius:10px;color:#ccc}
+.track-list{margin-top:16px}.track{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:7px}.track:hover{background:#262626}.track .num{color:#aaa}.track .name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track .meta{font-size:12px;color:#aaa}.track button{background:none;color:#ccc;font-size:20px}
+.player{grid-column:1/-1;background:#090909;border:1px solid #282828;border-radius:12px;padding:12px 18px;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:14px}
+.now{display:flex;align-items:center;gap:12px;min-width:0}.mini-cover{width:48px;height:48px;border-radius:5px;background:#173c29;display:grid;place-items:center;font-size:23px}.now-text{min-width:0}.now-text b,.now-text small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-text small{color:#aaa;font-size:12px}
+.controls{text-align:center}.control-buttons{display:flex;justify-content:center;align-items:center;gap:18px}.control-buttons button{background:none;color:#ddd;font-size:20px}.control-buttons .big{background:white;color:#111;border-radius:50%;width:36px;height:36px;font-size:19px}
+.progress{display:flex;align-items:center;gap:8px;color:#aaa;font-size:11px;margin-top:7px}.bar{height:4px;background:#444;border-radius:8px;flex:1;cursor:pointer;overflow:hidden}.bar span{display:block;background:var(--green);height:100%;width:0}
+.player-right{text-align:right;color:#aaa;font-size:12px}
+@media(max-width:700px){.app{grid-template-columns:1fr;padding:5px}.sidebar{padding:12px 14px;flex-direction:row;align-items:center;gap:15px}.brand{font-size:19px}.nav{display:flex;gap:4px}.nav button{width:auto;padding:8px;font-size:12px}.nav button span{display:none}.library-head,.hint{display:none}.main{padding:18px;min-height:65vh}.player{grid-template-columns:1fr 1fr}.player-right{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">mothera<b>fy</b></div>
+  <nav class="nav">
+    <button class="active" data-view="home">⌂ <span>Home</span></button>
+    <button data-view="library">▤ <span>Library</span></button>
+  </nav>
+  <div class="library-head">Playlist kamu <button id="addBtn" title="Tambah lagu">+</button></div>
+  <div class="hint">Musik Akan tersimpan di lokal anda tak perlu LOG-IN</div>
+</aside>
+<main class="main">
+  <div class="top"><div><button class="round" id="back">‹</button> <button class="round" id="forward">›</button></div><input class="searchbar" id="search" placeholder="Cari lagu di koleksi..." aria-label="Cari lagu"></div>
+  <section class="hero"><div class="eyebrow">Pemutar musik lokal</div><h1>Musikmu,<br>Seleramu</h1><p>Putar Musik koleksi mu</p></section>
+  <div class="actions"><button class="playall" id="playAll">▶ Putar semua</button><button class="subbtn" id="importBtn">＋ Tambah musik</button><input id="files" type="file" accept="audio/*" multiple hidden></div>
+  <h2 class="section-title" id="heading"> Baru ditambahkan</h2>
+  <div id="content"></div>
+</main>
+<footer class="player">
+  <div class="now"><div class="mini-cover">♫</div><div class="now-text"><b id="songTitle">Belum ada lagu</b><small id="songArtist">Pilih musik untuk mulai</small></div></div>
+  <div class="controls"><div class="control-buttons"><button id="shuffle" title="Acak">⤨</button><button id="prev" title="Sebelumnya">|◀</button><button class="big" id="toggle" title="Putar">▶</button><button id="next" title="Berikutnya">▶|</button><button id="repeat" title="Ulangi">↻</button></div><div class="progress"><span id="currentTime">0:00</span><div class="bar" id="seek"><span id="progressFill"></span></div><span id="duration">0:00</span></div></div>
+  <div class="player-right">motherafy Siap memulai </div>
+</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let tracks=[],index=-1,shuffle=false,repeat=false,view='home',history=[],future=[];
+const audio=new Audio();audio.preload='metadata';
+const format=t=>{if(!Number.isFinite(t))return'0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function save(){try{localStorage.setItem('rama-music-list',JSON.stringify(tracks.map(t=>({name:t.name,url:t.url}))))}catch(e){}}
+function load(){try{const saved=JSON.parse(localStorage.getItem('rama-music-list')||'[]');tracks=saved.map(t=>({...t,restored:true}))}catch(e){tracks=[]}}
+function render(){
+ const q=$('search').value.toLowerCase();
+ const list=tracks.map((t,i)=>({...t,i})).filter(t=>t.name.toLowerCase().includes(q));
+ $('heading').textContent=view==='library'?'Library kamu':'Baru ditambahkan';
+ if(!tracks.length){$('content').innerHTML='<div class="empty"><b>Koleksi masih kosong</b><p>Tekan “Tambah musik” lalu pilih MP3 atau file audio dari perangkatmu.</p></div>';return}
+ $('content').innerHTML='<div class="cards">'+list.slice(-6).reverse().map(t=>`<div class="card" data-play="${t.i}"><div class="cover">♫</div><strong>${escapeHtml(t.name)}</strong><small>Audio lokal</small></div>`).join('')+'</div><div class="track-list">'+list.map((t,n)=>`<div class="track"><span class="num">${n+1}</span><div><div class="name">${escapeHtml(t.name)}</div><div class="meta">File di perangkat</div></div><button data-play="${t.i}" aria-label="Putar ${escapeHtml(t.name)}">▶</button></div>`).join('')+'</div>';
+ document.querySelectorAll('[data-play]').forEach(el=>el.addEventListener('click',()=>play(Number(el.dataset.play))));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updatePlayer(){const t=tracks[index];$('songTitle').textContent=t?t.name:'Belum ada lagu';$('songArtist').textContent=t?'Audio lokal':'Pilih file musik untuk mulai';$('toggle').textContent=audio.paused?'▶':'Ⅱ';}
+function play(i){if(!tracks.length)return;index=(i+tracks.length)%tracks.length;const t=tracks[index];if(t.restored){alert('File ini berasal dari sesi sebelumnya. Pilih ulang file lagu untuk memutar karena browser tidak menyimpan akses file permanen.');return}audio.src=t.url;audio.play().catch(()=>{});updatePlayer();}
+function choose(){ $('files').click() }
+$('importBtn').onclick=choose;$('addBtn').onclick=choose;
+$('files').onchange=e=>{const chosen=[...e.target.files];chosen.forEach(f=>tracks.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f),file:f}));save();render();e.target.value=''};
+$('playAll').onclick=()=>play(0);
+$('toggle').onclick=()=>{if(index<0){play(0);return}if(audio.paused)audio.play();else audio.pause();updatePlayer()};
+$('prev').onclick=()=>play(index<=0?tracks.length-1:index-1);
+$('next').onclick=()=>play(shuffle?Math.floor(Math.random()*tracks.length):(index+1)%tracks.length);
+$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').style.color=shuffle?'#1ed760':'#ddd'};
+$('repeat').onclick=()=>{repeat=!repeat;$('repeat').style.color=repeat?'#1ed760':'#ddd';audio.loop=repeat};
+$('search').oninput=render;
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('seek').onclick=e=>{if(audio.duration){const r=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration}};
+audio.ontimeupdate=()=>{$('currentTime').textContent=format(audio.currentTime);$('duration').textContent=format(audio.duration);$('progressFill').style.width=audio.duration?(audio.currentTime/audio.duration*100)+'%':'0%'};
+audio.onplay=updatePlayer;audio.onpause=updatePlayer;audio.onended=()=>{if(repeat)return;play(shuffle?Math.floor(Math.random()*tracks.length):(index+1)%tracks.length)};
+$('back').onclick=()=>history.back();$('forward').onclick=()=>history.forward();
+load();render();updatePlayer();
+})();
+</script>
+</body>
+</html>
